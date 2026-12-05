@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Dansk Prep — PD2/PD3: a free 12-week study plan, original grammar lessons, reading, writing and speaking practice, and a timed mock exam for the Danish PD2 and PD3 exams.">
+<link rel="icon" href="data:,">
+<title>Dansk Prep — PD2/PD3</title>
+<style>
+:root{
+  --red:#C8102E; --red-dark:#9E0C24; --red-soft:#FDECEF;
+  --bg:#FFFFFF; --bg2:#F7F5F2; --card:#FFFFFF; --ink:#1C1A17; --muted:#5C564E;
+  --line:#E5DFD8; --ok:#1E7A3C; --okbg:#E8F5EC; --warn:#9A6700; --warnbg:#FFF4D6;
+  --radius:14px; --shadow:0 2px 14px rgba(28,26,23,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16130F; --bg2:#1E1A15; --card:#221E19; --ink:#F2EEE8; --muted:#B8AFA2;
+    --line:#3A342C; --red-soft:#3A1420; --okbg:#14301D; --warnbg:#3A2E0E; --shadow:0 2px 14px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+a{color:var(--red)}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.1rem}
+header.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:3px solid var(--red)}
+.top-in{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 0}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.brand span{color:var(--red)}
+nav.main{display:flex;gap:.25rem;flex-wrap:wrap;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;padding:.55rem .7rem;border-radius:8px;font-size:.95rem;min-height:2.25rem;display:inline-flex;align-items:center}
+nav.main a:hover{background:var(--red-soft)}
+.hero{background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;padding:3.2rem 0 2.6rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.6rem}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:44rem;margin:0 0 1.4rem;opacity:.96}
+.hero .cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:2px solid var(--red);background:var(--red);color:#fff;padding:.65rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem;min-height:2.75rem}
+.btn.light{background:#fff;color:var(--red-dark);border-color:#fff}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghostw{background:transparent;color:#fff;border-color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2rem}
+.hero-stats div b{display:block;font-size:1.5rem;font-family:Georgia,serif}
+.hero-stats div span{font-size:.9rem;opacity:.9}
+section{padding:2.6rem 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:46rem;margin-bottom:1.6rem}
+.sec-head .kicker{color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.sec-head h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+.sec-head p{color:var(--muted);margin:0}
+.progress-shell{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.pbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar>i{display:block;height:100%;background:var(--red);width:0%;transition:width .4s}
+.grid{display:grid;gap:1rem}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.card h3{font-size:1.15rem}
+.tag{display:inline-block;background:var(--red-soft);color:var(--red-dark);font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:99px;margin-bottom:.5rem}
+@media (prefers-color-scheme: dark){.tag{color:#FFB3C0}}
+details.week,details.lesson,details.faq{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden}
+details.week summary,details.lesson summary,details.faq summary{cursor:pointer;padding:1rem 1.2rem;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3rem}
+details.week summary::-webkit-details-marker,details.lesson summary::-webkit-details-marker,details.faq summary::-webkit-details-marker{display:none}
+details.week summary .wk-prog{font-size:.85rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.week-body,.lesson-body,.faq-body{padding:0 1.2rem 1.2rem}
+.task{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-top:1px dashed var(--line)}
+.task input[type="checkbox"]{width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--red);flex:none;cursor:pointer}
+.task label{cursor:pointer;flex:1;padding:.2rem 0}
+.task.done label{color:var(--muted);text-decoration:line-through}
+.rule{background:var(--red-soft);border-radius:10px;padding:1rem 1.1rem;margin:.8rem 0}
+.rule b{color:var(--red-dark)}
+@media (prefers-color-scheme: dark){.rule b{color:#FFB3C0}}
+table.ex{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+table.ex th,table.ex td{border-bottom:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+table.ex th{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.quiz{border-top:2px solid var(--line);margin-top:1.2rem;padding-top:1rem}
+.quiz h4{margin:.2rem 0 .8rem;font-size:1rem}
+.q{margin-bottom:1.1rem}
+.q p{font-weight:600;margin:0 0 .45rem}
+.opts{display:grid;gap:.45rem}
+.opts label{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;cursor:pointer;min-height:2.75rem}
+.opts label:hover{border-color:var(--red)}
+.opts input{width:1.25rem;height:1.25rem;margin-top:.15rem;accent-color:var(--red);flex:none}
+.opts label.correct{border-color:var(--ok);background:var(--okbg)}
+.opts label.wrong{border-color:var(--red);background:var(--red-soft)}
+.explain{display:none;margin-top:.5rem;font-size:.93rem;background:var(--bg2);border-radius:8px;padding:.6rem .8rem}
+.explain.show{display:block}
+.score-line{font-weight:700;margin-top:.6rem}
+.reading-text{background:var(--bg2);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.reading-text p{margin:0 0 .7rem}
+.reading-text p:last-child{margin-bottom:0}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.8rem;font:inherit;background:var(--card);color:var(--ink);min-height:170px;resize:vertical}
+.wc{font-size:.9rem;color:var(--muted);margin-top:.35rem}
+.check-list{list-style:none;padding:0;margin:.6rem 0}
+.check-list li{padding:.45rem 0;border-bottom:1px dashed var(--line);display:flex;gap:.6rem;align-items:flex-start}
+.check-list input{width:1.3rem;height:1.3rem;accent-color:var(--red);margin-top:.2rem;flex:none}
+.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;margin:.8rem 0}
+.grade-grid button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:.6rem;font-weight:700;cursor:pointer;font-size:1rem}
+.grade-grid button.sel{border-color:var(--red);background:var(--red-soft)}
+.feedback{display:none;border-radius:10px;padding:1rem 1.1rem;margin-top:.8rem}
+.feedback.show{display:block}
+.feedback.good{background:var(--okbg);border:1px solid var(--ok)}
+.feedback.mid{background:var(--warnbg);border:1px solid var(--warn)}
+.feedback.low{background:var(--red-soft);border:1px solid var(--red)}
+.phrase{border-left:4px solid var(--red);padding:.5rem .9rem;margin:.6rem 0;background:var(--bg2);border-radius:0 8px 8px 0}
+.phrase .da{font-weight:600}
+.phrase .en{color:var(--muted);font-size:.92rem}
+.timer-box{text-align:center;background:var(--card);border:2px solid var(--red);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.4rem}
+.timer-box .clock{font-family:Georgia,serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:.04em}
+.timer-box .clock.over{color:var(--red)}
+footer{background:var(--bg2);border-top:3px solid var(--red);padding:2.2rem 0 2.6rem;margin-top:1rem}
+footer p{color:var(--muted);font-size:.95rem}
+.host-note{background:var(--card);border:1px dashed var(--red);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-top:1rem}
+.host-note code{background:var(--bg2);padding:.1rem .4rem;border-radius:5px;font-size:.9em}
+.small{font-size:.9rem;color:var(--muted)}
+.reset-link{background:none;border:none;color:var(--red);cursor:pointer;font:inherit;text-decoration:underline;padding:.4rem}
+@media (max-width:640px){ nav.main{margin-left:0} .hero{padding:2.2rem 0 2rem} section{padding:2rem 0} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .pbar>i{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">Dansk Prep <span>— PD2/PD3</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#plan">Study Plan</a>
+      <a href="#grammar">Grammar</a>
+      <a href="#reading">Reading</a>
+      <a href="#writing">Writing</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#mock">Mock Exam</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Dansk Prep — PD2/PD3</h1>
+    <p class="lead">Pass Prøve i Dansk 2 or Prøve i Dansk 3 with a clear plan and original practice material — grammar, reading, writing and speaking, all in one place, free to use.</p>
+    <div class="cta">
+      <a class="btn light" href="#plan">Start the 12-week plan</a>
+      <a class="btn ghostw" href="#mock">Try the 45-minute mock exam</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>12</b><span>weeks of study</span></div>
+      <div><b>12</b><span>grammar lessons</span></div>
+      <div><b>60+</b><span>scored quiz questions</span></div>
+      <div><b>45 min</b><span>timed mock exam</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="progress-shell">
+      <h2 style="font-size:1.25rem">Your overall progress</h2>
+      <div class="pbar" role="progressbar" aria-label="Overall study plan progress"><i id="overallBar"></i></div>
+      <p class="small" style="margin:.6rem 0 0"><span id="overallText">0 of 48 tasks done (0%)</span> · Your ticks are saved in this browser, so you can close the page and continue later on the same device. <button class="reset-link" id="resetProgress" type="button">Reset all progress</button></p>
+    </div>
+    <div class="grid c3" style="margin-top:1rem">
+      <div class="card"><span class="tag">PD2</span><h3>Prøve i Dansk 2</h3><p class="small" style="margin:0">For everyday life and work in Denmark. Focus on clear, correct everyday Danish: short texts, practical writing (emails, messages) and conversation about familiar topics.</p></div>
+      <div class="card"><span class="tag">PD3</span><h3>Prøve i Dansk 3</h3><p class="small" style="margin:0">For study and more demanding jobs. You need longer texts, argumentation, nuance and cohesion — connectors, varied word order and a wider vocabulary matter a lot.</p></div>
+      <div class="card"><span class="tag">Grades</span><h3>The 7-point scale</h3><p class="small" style="margin:0">Danish exams are graded −3, 00, 02, 4, 7, 10, 12. 02 is the lowest pass. Most learners should aim for 4–7 to pass safely — the writing self-check below uses the same scale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STUDY PLAN ===================== -->
+<section class="alt" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Study plan</div>
+      <h2>Your 12-week study plan</h2>
+      <p>Four focused tasks per week — about 30–45 minutes a day. Tick tasks off as you finish them; your progress is saved in this browser automatically.</p>
+    </div>
+    <div id="weeks"></div>
+  </div>
+</section>
+
+<!-- ===================== GRAMMAR ===================== -->
+<section id="grammar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Grammar</div>
+      <h2>12 grammar lessons with quizzes</h2>
+      <p>Every lesson is written from scratch for Dansk Prep — PD2/PD3: a plain-English explanation, original Danish examples, and a short scored quiz with an explanation for every answer.</p>
+    </div>
+    <div id="lessons"></div>
+  </div>
+</section>
+
+<!-- ===================== READING ===================== -->
+<section class="alt" id="reading">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Reading · Læseforståelse</div>
+      <h2>Reading practice</h2>
+      <p>Three original texts at PD2–PD3 level. Read first, then answer the comprehension questions — each answer comes with an explanation pointing back to the text.</p>
+    </div>
+    <div id="readings"></div>
+  </div>
+</section>
+
+<!-- ===================== WRITING ===================== -->
+<section id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Writing · Skriftlig fremstilling</div>
+      <h2>Writing practice &amp; grade self-check</h2>
+      <p>Pick a task, write in the box (word count updates as you type), then work through the self-check list and estimate your grade on the Danish 7-point scale to get targeted feedback.</p>
+    </div>
+    <div class="grid c2">
+      <div class="card">
+        <span class="tag">Task A · PD2 level</span>
+        <h3>Email to a colleague</h3>
+        <p>You cannot come to work on Friday because your child is ill. Write an email to your team leader: explain the situation, say what will happen to your tasks, and suggest how the work can be covered. Write 80–120 words.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Task B · PD3 level</span>
+        <h3>Working from home — for or against?</h3>
+        <p>Write a text for a debate page: should employees have the right to work from home two days a week? Present arguments for and against, give your own opinion, and finish with a conclusion. Write 180–240 words.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Write your text here</h3>
+      <textarea id="writeBox" placeholder="Skriv din tekst her på dansk… (Write your text here in Danish…)"></textarea>
+      <div class="wc"><span id="wordCount">0 words</span> · PD2 target: 80–120 words · PD3 target: 180–240 words</div>
+      <h3 style="margin-top:1.4rem">Self-check list</h3>
+      <p class="small">Be honest — tick only what is really true of your text.</p>
+      <ul class="check-list" id="selfCheck">
+        <li><input type="checkbox" id="sc1"><label for="sc1">My text answers every part of the task.</label></li>
+        <li><input type="checkbox" id="sc2"><label for="sc2">The text has a clear structure: beginning, middle and ending.</label></li>
+        <li><input type="checkbox" id="sc3"><label for="sc3">I used connectors such as <i>først, desuden, men, fordi, derfor, til sidst</i>.</label></li>
+        <li><input type="checkbox" id="sc4"><label for="sc4">Word order is correct in main clauses (verb in second position).</label></li>
+        <li><input type="checkbox" id="sc5"><label for="sc5">Word order is correct in subordinate clauses (subject – adverb – verb).</label></li>
+        <li><input type="checkbox" id="sc6"><label for="sc6">Verb tenses are consistent and mostly correct.</label></li>
+        <li><input type="checkbox" id="sc7"><label for="sc7">I checked en/et nouns and adjective endings.</label></li>
+        <li><input type="checkbox" id="sc8"><label for="sc8">Spelling and punctuation have been proofread once, slowly.</label></li>
+      </ul>
+      <h3 style="margin-top:1.2rem">Estimate your grade</h3>
+      <p class="small">Tap the grade you honestly think an examiner would give this text:</p>
+      <div class="grade-grid" id="gradeGrid">
+        <button type="button" data-grade="-3">−3</button>
+        <button type="button" data-grade="00">00</button>
+        <button type="button" data-grade="02">02</button>
+        <button type="button" data-grade="4">4</button>
+        <button type="button" data-grade="7">7</button>
+        <button type="button" data-grade="10">10</button>
+        <button type="button" data-grade="12">12</button>
+      </div>
+      <div class="feedback" id="gradeFeedback" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEAKING ===================== -->
+<section class="alt" id="speaking">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Speaking · Mundtlig kommunikation</div>
+      <h2>Speaking practice topics</h2>
+      <p>Six typical exam topics. Practise speaking for 2 minutes per topic out loud, and borrow the model phrases — each one is shown in Danish with an English gloss.</p>
+    </div>
+    <div class="grid c2" id="speakingGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== MOCK EXAM ===================== -->
+<section id="mock">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Mock exam</div>
+      <h2>The 45-minute mock exam</h2>
+      <p>A mixed mini-exam under real time pressure: reading, grammar, a writing task and a speaking prompt. Start the timer, work without pausing, then check your score.</p>
+    </div>
+    <div class="timer-box">
+      <div class="clock" id="clock">45:00</div>
+      <p class="small" id="timerMsg">Press Start when you are ready. The clock counts down from 45 minutes.</p>
+      <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn" id="timerStart" type="button">Start</button>
+        <button class="btn ghost" id="timerPause" type="button">Pause</button>
+        <button class="btn ghost" id="timerReset" type="button">Reset</button>
+      </div>
+    </div>
+    <div id="mockBody"></div>
+    <div class="card" style="margin-top:1rem">
+      <h3>Finish</h3>
+      <p class="small">When the time is up — or when you are done — check the scored sections. Writing and speaking are self-assessed with the guidance under each task.</p>
+      <button class="btn" id="mockSubmit" type="button">Check my mock exam score</button>
+      <p class="score-line" id="mockScore"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">FAQ</div>
+      <h2>Questions about PD2, PD3 and Dansk Prep — PD2/PD3</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2 style="font-size:1.3rem">Dansk Prep — PD2/PD3</h2>
+    <p>Free, original study material for the Danish PD2 and PD3 exams: a 12-week plan, grammar lessons, reading, writing and speaking practice, and a timed mock exam. All lessons, texts, questions and phrases on this page were written for Dansk Prep — PD2/PD3.</p>
+    <div class="host-note">
+      <h3 style="font-size:1.05rem">Host this page yourself — GitHub Pages or Vercel</h3>
+      <p style="margin:.3rem 0">Dansk Prep — PD2/PD3 is a single self-contained <code>index.html</code> file with no build step and no external files. To publish it:</p>
+      <p style="margin:.3rem 0"><b>GitHub Pages:</b> put <code>index.html</code> in a repository, open <i>Settings → Pages</i>, choose the main branch, and your site is live. <b>Vercel:</b> import the same repository (or drag the folder into Vercel) and deploy — no settings needed.</p>
+      <button class="btn" id="downloadBtn" type="button">Download index.html</button>
+    </div>
+    <p style="margin-top:1.2rem">Held og lykke med prøven — good luck with your exam!</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var LS_KEY = "danskPrepProgress";
+var store = {};
+try { store = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch(e){ store = {}; }
+if (!store.tasks) store.tasks = {};
+function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){} }
+
+/* ---------- 12-WEEK PLAN ---------- */
+var WEEKS = [
+ {t:"Week 1 — Foundations & word order", tasks:["Read Lesson 1 (word order in main clauses) and do its quiz","Learn 30 everyday words: write each one in a full sentence","Listen to Danish for 15 minutes and repeat 5 sentences out loud","Write 6 sentences about your daily routine using V2 word order"]},
+ {t:"Week 2 — Nouns: en/et and plurals", tasks:["Read Lessons 3 and 4 (gender, plurals, definite forms) and do both quizzes","Make a list of 40 nouns from your home with en/et and plural forms","Do Reading Text 1 and its comprehension quiz","Write a short paragraph describing your home (60–80 words)"]},
+ {t:"Week 3 — Verbs: present and past", tasks:["Read Lesson 6 (verb tenses) and do its quiz","Write 8 sentences about what you did last weekend (past tense)","Learn the past forms of 20 common irregular verbs","Speak for 2 minutes: describe yesterday from morning to evening"]},
+ {t:"Week 4 — Subordinate clauses", tasks:["Read Lesson 2 (subordinate clause word order) and do its quiz","Rewrite 10 main clauses into fordi / når / at clauses","Do Reading Text 2 and its comprehension quiz","Write an email using at least 4 subordinate clauses (Task A practice)"]},
+ {t:"Week 5 — Adjectives & comparison", tasks:["Read Lesson 5 (adjectives) and do its quiz","Describe 5 people or places using comparative forms (større end, bedre end)","Learn 25 adjectives with their opposites","Speak for 2 minutes: compare your home country and Denmark"]},
+ {t:"Week 6 — Midway check", tasks:["Repeat the quizzes from Lessons 1–5 and note your weak spots","Read Lesson 7 (modal verbs and future) and do its quiz","Write a full PD2 email (Task A) and run the writing self-check","Do Speaking Topic 1 and Topic 2 out loud, 2 minutes each"]},
+ {t:"Week 7 — Pronouns & prepositions", tasks:["Read Lessons 8 and 9 (pronouns, prepositions) and do both quizzes","Fill a page with sentences using på, i, til, fra, med, uden","Do Reading Text 3 and its comprehension quiz","Write about your plans for next month using skal / vil / kommer til at"]},
+ {t:"Week 8 — Adverbs & the passive", tasks:["Read Lessons 10 and 11 (adverbs, passive) and do both quizzes","Rewrite 8 active sentences in the passive (bliver + participle)","Learn 15 sentence adverbs: ikke, også, allerede, stadig, næsten…","Speak for 2 minutes on Speaking Topic 3 (work or education)"]},
+ {t:"Week 9 — Connectors & cohesion (PD3 focus)", tasks:["Read Lesson 12 (connectors and cohesion) and do its quiz","Write the PD3 debate text (Task B) and run the writing self-check","Underline every connector in your text — aim for at least 8 different ones","Do Speaking Topic 4 and Topic 5 out loud"]},
+ {t:"Week 10 — Exam reading skills", tasks:["Redo all three reading texts, timed: max 10 minutes per text","Practise skimming: find 5 specific facts in a Danish news article","Learn 40 new words from the reading texts, with example sentences","Write a summary (100 words) of Reading Text 2 in your own words"]},
+ {t:"Week 11 — Full practice", tasks:["Take the 45-minute mock exam on this page under real timing","Mark your weak areas from the mock exam result","Repeat the two grammar lessons where your quiz score was lowest","Do Speaking Topic 6 and record yourself on your phone"]},
+ {t:"Week 12 — Final week", tasks:["Take the mock exam one last time and compare your score","Review your word lists and the model speaking phrases","Write one final text and check it against the full self-check list","Rest the day before the exam — light revision only, early night"]}
+];
+var weeksEl = document.getElementById("weeks");
+WEEKS.forEach(function(w, wi){
+  var d = document.createElement("details"); d.className = "week"; if (wi===0) d.open = true;
+  var doneCount = w.tasks.filter(function(_, ti){ return store.tasks["w"+wi+"t"+ti]; }).length;
+  d.innerHTML = '<summary><span>'+w.t+'</span><span class="wk-prog" id="wkprog'+wi+'">'+doneCount+' / '+w.tasks.length+' done</span></summary><div class="week-body"></div>';
+  var body = d.querySelector(".week-body");
+  w.tasks.forEach(function(task, ti){
+    var id = "w"+wi+"t"+ti;
+    var row = document.createElement("div"); row.className = "task" + (store.tasks[id] ? " done" : "");
+    row.innerHTML = '<input type="checkbox" id="'+id+'" '+(store.tasks[id]?"checked":"")+'><label for="'+id+'">'+task+'</label>';
+    row.querySelector("input").addEventListener("change", function(ev){
+      store.tasks[id] = ev.target.checked; save();
+      row.classList.toggle("done", ev.target.checked); updateProgress();
+    });
+    body.appendChild(row);
+  });
+  weeksEl.appendChild(d);
+});
+function updateProgress(){
+  var total = 0, done = 0;
+  WEEKS.forEach(function(w, wi){ w.tasks.forEach(function(_, ti){ total++; if (store.tasks["w"+wi+"t"+ti]) done++; }); });
+  WEEKS.forEach(function(w, wi){
+    var c = w.tasks.filter(function(_, ti){ return store.tasks["w"+wi+"t"+ti]; }).length;
+    var el = document.getElementById("wkprog"+wi); if (el) el.textContent = c+" / "+w.tasks.length+" done";
+  });
+  var pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById("overallBar").style.width = pct+"%";
+  document.getElementById("overallText").textContent = done+" of "+total+" tasks done ("+pct+"%)";
+}
+updateProgress();
+document.getElementById("resetProgress").addEventListener("click", function(){
+  store = { tasks: {} }; save();
+  document.querySelectorAll('.task input[type="checkbox"]').forEach(function(cb){ cb.checked = false; cb.closest(".task").classList.remove("done"); });
+  updateProgress();
+});
+
+/* ---------- QUIZ ENGINE ---------- */
+function buildQuiz(container, questions, prefix){
+  questions.forEach(function(q, qi){
+    var qd = document.createElement("div"); qd.className = "q";
+    var html = "<p>"+(qi+1)+". "+q.q+"</p><div class='opts'>";
+    q.opts.forEach(function(opt, oi){
+      var name = prefix+"q"+qi;
+      html += '<label><input type="radio" name="'+name+'" value="'+oi+'"><span>'+opt+'</span></label>';
+    });
+    html += "</div><div class='explain' id='"+prefix+"ex"+qi+"'></div>";
+    qd.innerHTML = html; container.appendChild(qd);
+  });
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn"; btn.textContent = "Check answers";
+  var score = document.createElement("p"); score.className = "score-line";
+  btn.addEventListener("click", function(){
+    var correct = 0;
+    questions.forEach(function(q, qi){
+      var picked = container.querySelector('input[name="'+prefix+"q"+qi+'"]:checked');
+      var labels = container.querySelectorAll('input[name="'+prefix+"q"+qi+'"]');
+      labels.forEach(function(inp){
+        var lab = inp.closest("label"); lab.classList.remove("correct","wrong");
+        if (parseInt(inp.value,10) === q.a) lab.classList.add("correct");
+        else if (inp.checked) lab.classList.add("wrong");
+      });
+      var ex = document.getElementById(prefix+"ex"+qi);
+      ex.textContent = (picked && parseInt(picked.value,10)===q.a ? "Correct. " : "Not quite. ") + q.why;
+      ex.classList.add("show");
+      if (picked && parseInt(picked.value,10)===q.a) correct++;
+    });
+    score.textContent = "Score: "+correct+" / "+questions.length + (correct===questions.length ? " — perfect, well done!" : correct>=questions.length/2 ? " — good. Read the explanations and try again to reach full marks." : " — re-read the lesson above, then try again.");
+  });
+  container.appendChild(btn); container.appendChild(score);
+}
+
+/* ---------- GRAMMAR LESSONS ---------- */
+var LESSONS = [
+ { title:"Lesson 1 — Word order in main clauses (the V2 rule)",
+   body:"<p>Danish main clauses follow the <b>V2 rule</b>: the conjugated verb is always the <b>second element</b> in the sentence — not the second word, the second <i>element</i> (a whole phrase counts as one element).</p><div class='rule'><b>Pattern:</b> [Element 1] + <b>verb</b> + subject + … If something other than the subject comes first, the subject and verb swap places (inversion).</div><table class='ex'><tr><th>Danish</th><th>English</th></tr><tr><td>Jeg <b>drikker</b> kaffe hver morgen.</td><td>I drink coffee every morning.</td></tr><tr><td>Hver morgen <b>drikker</b> jeg kaffe.</td><td>Every morning I drink coffee. (inversion!)</td></tr><tr><td>I dag <b>arbejder</b> hun hjemmefra.</td><td>Today she works from home.</td></tr></table><p>Time expressions, places and objects can all move to the front — but the verb stays in position two.</p>",
+   quiz:[{q:"Which sentence is correct?",opts:["I morgen jeg rejser til Aarhus.","I morgen rejser jeg til Aarhus.","I morgen jeg til Aarhus rejser."],a:1,why:"When 'i morgen' (tomorrow) is the first element, the verb 'rejser' must come second and the subject 'jeg' third — that is inversion."},
+         {q:"Choose the correct word order:",opts:["Han køber altid mælk om mandagen.","Han altid køber mælk om mandagen.","Altid han køber mælk om mandagen."],a:0,why:"With the subject first, the order is subject – verb – adverb: 'Han køber altid…'"},
+         {q:"'___ spiser vi middag klokken seks.' Fill the gap so the sentence works with inversion already in place:",opts:["Normalt","Vi normalt","Om aftenen spiser"],a:0,why:"'Normalt spiser vi…' — adverb first, verb second, subject third. The verb 'spiser' is already given, so only a single first element fits."}]},
+ { title:"Lesson 2 — Subordinate clauses: fordi, når, at, hvis",
+   body:"<p>In a subordinate (dependent) clause, the word order changes: the sentence adverb (like <i>ikke</i>) comes <b>before</b> the verb, and there is no inversion.</p><div class='rule'><b>Pattern:</b> conjunction + subject + adverb + <b>verb</b> + … — remember it as <b>SAV</b>.</div><table class='ex'><tr><th>Danish</th><th>English</th></tr><tr><td>Jeg bliver hjemme, fordi jeg <b>ikke har</b> det godt.</td><td>I'm staying home because I don't feel well.</td></tr><tr><td>Hun siger, at hun <b>gerne vil</b> hjælpe.</td><td>She says that she would like to help.</td></tr><tr><td>Når vi <b>er</b> færdige, går vi en tur.</td><td>When we are done, we'll go for a walk.</td></tr></table><p>Common conjunctions: <i>fordi</i> (because), <i>når</i> (when), <i>at</i> (that), <i>hvis</i> (if), <i>selvom</i> (although), <i>mens</i> (while).</p>",
+   quiz:[{q:"Which subordinate clause is correct?",opts:["…fordi jeg har ikke tid.","…fordi jeg ikke har tid.","…fordi ikke jeg har tid."],a:1,why:"SAV order: subject (jeg) – adverb (ikke) – verb (har). So 'fordi jeg ikke har tid'."},
+         {q:"Choose the correct sentence:",opts:["Han er glad, selvom han ikke har mange penge.","Han er glad, selvom han har ikke mange penge.","Selvom han ikke mange penge har, er han glad."],a:0,why:"In the selvom-clause the adverb 'ikke' stands before the verb 'har': 'selvom han ikke har…'"},
+         {q:"Complete: 'Hun ringer, når hun ___ hjem.'",opts:["kommer","ikke kommer","kommer ikke"],a:0,why:"There is no adverb to place here, so the simple order conjunction + subject + verb is right: 'når hun kommer hjem'."}]},
+ { title:"Lesson 3 — Noun gender: en or et?",
+   body:"<p>Every Danish noun is either <b>common gender</b> (<i>en</i>) or <b>neuter</b> (<i>et</i>). About 75% of nouns take <i>en</i>, so when in doubt, guess <i>en</i> — but learn the gender together with each new word.</p><div class='rule'><b>Useful tendencies:</b> people and most living things take <i>en</i> (en mand, en hund); many abstract nouns in <i>-hed, -ing, -else</i> take <i>en</i>; short neuter words are common for materials and places (et hus, et bord, et land).</div><table class='ex'><tr><th>en-words</th><th>et-words</th></tr><tr><td>en bil (a car), en bog (a book), en by (a town), en dag (a day)</td><td>et hus (a house), et barn (a child), et år (a year), et sprog (a language)</td></tr></table><p>The definite article is a suffix: <i>en bil → bilen</i>, <i>et hus → huset</i>.</p>",
+   quiz:[{q:"Which pair is correct?",opts:["en hus, et bil","et hus, en bil","en hus, en bil"],a:1,why:"'Hus' is neuter (et hus – huset) and 'bil' is common gender (en bil – bilen)."},
+         {q:"'___ barn leger i haven.' (The child is playing in the garden — indefinite: a child)",opts:["En","Et","Den"],a:1,why:"'Barn' is a neuter noun: et barn. ('Den' would also be wrong here — neuter definite pronoun is 'det'.)"},
+         {q:"The definite form of 'en bog' is:",opts:["boget","bogen","bogs"],a:1,why:"En-words add -en in the definite singular: en bog → bogen."}]},
+ { title:"Lesson 4 — Plurals and the definite plural",
+   body:"<p>Danish plurals are formed in three main ways: add <b>-e</b>, add <b>-er</b>, or <b>no ending</b> (mostly short et-words). The definite plural adds <b>-ne</b>.</p><table class='ex'><tr><th>Singular</th><th>Plural</th><th>Definite plural</th></tr><tr><td>en dag</td><td>dage</td><td>dagene</td></tr><tr><td>en kvinde</td><td>kvinder</td><td>kvinderne</td></tr><tr><td>et hus</td><td>huse</td><td>husene</td></tr><tr><td>et barn</td><td>børn (irregular!)</td><td>børnene</td></tr><tr><td>et år</td><td>år</td><td>årene</td></tr></table><div class='rule'><b>Watch out</b> for vowel changes: en mand → mænd, en bog → bøger, en fod → fødder.</div>",
+   quiz:[{q:"The plural of 'et barn' is:",opts:["barner","børn","barns"],a:1,why:"'Barn' has an irregular plural with a vowel change: børn."},
+         {q:"'Alle ___ i klassen består prøven.' (All the houses in the street — pick 'husene')",opts:["husene","huserne","hus"],a:0,why:"Definite plural of hus is husene (plural huse + -ne)."},
+         {q:"The plural of 'en bog' is:",opts:["boger","bøger","bog"],a:1,why:"Bog changes its vowel in the plural: bøger."}]},
+ { title:"Lesson 5 — Adjectives: agreement and comparison",
+   body:"<p>Adjectives change form to match the noun: basic form for <i>en</i>-words, add <b>-t</b> for <i>et</i>-words, add <b>-e</b> for plurals and after possessives.</p><table class='ex'><tr><th></th><th>Example</th></tr><tr><td>en-word</td><td>en <b>stor</b> bil</td></tr><tr><td>et-word</td><td>et <b>stort</b> hus</td></tr><tr><td>plural</td><td><b>store</b> biler / huse</td></tr></table><p>Comparison: <i>stor → større → størst</i> (big, bigger, biggest). Some are irregular: <i>god → bedre → bedst</i>, <i>lille → mindre → mindst</i>, <i>gammel → ældre → ældst</i>.</p>",
+   quiz:[{q:"Choose the correct form: 'et ___ værelse'",opts:["lys","lyst","lyse"],a:1,why:"Before an et-word the adjective takes -t: et lyst værelse (a bright room)."},
+         {q:"'Hendes nye lejlighed er ___ end den gamle.' (bigger)",opts:["stor","større","størst"],a:1,why:"After 'end' (than) you need the comparative: større end."},
+         {q:"Which is correct?",opts:["De små børn leger.","De småt børn leger.","De smalle børn leger."],a:0,why:"In the plural, adjectives take -e: de små børn. ('Småt' is the et-form; 'smalle' means narrow.)"}]},
+ { title:"Lesson 6 — Verb tenses: present, past and perfect",
+   body:"<p>Danish verbs have a small set of forms. Present tense usually ends in <b>-r</b>. Past tense ends in <b>-ede</b> or <b>-te</b>. The perfect uses <i>har/er</i> + the past participle.</p><table class='ex'><tr><th>Infinitive</th><th>Present</th><th>Past</th><th>Perfect</th></tr><tr><td>at arbejde</td><td>arbejder</td><td>arbejdede</td><td>har arbejdet</td></tr><tr><td>at læse</td><td>læser</td><td>læste</td><td>har læst</td></tr><tr><td>at gå</td><td>går</td><td>gik</td><td>er gået</td></tr><tr><td>at være</td><td>er</td><td>var</td><td>har været</td></tr></table><div class='rule'><b>har or er?</b> Use <i>er</i> with verbs of movement or change of state (gå, komme, blive, rejse); use <i>har</i> with most other verbs.</div>",
+   quiz:[{q:"'I går ___ jeg en god film.' (saw — past of at se)",opts:["ser","så","har set"],a:1,why:"With 'i går' (yesterday) you need the simple past: så. 'Har set' is the perfect, used without a finished time marker."},
+         {q:"Choose the correct perfect form: 'Vi ___ til København i dag.' (have travelled)",opts:["har rejst","er rejst","rejste har"],a:1,why:"'Rejse' is a movement verb, so the perfect uses 'er': er rejst."},
+         {q:"The past tense of 'at købe' is:",opts:["købte","køber","købt"],a:0,why:"Købe belongs to the -te group: køber – købte – har købt."}]},
+ { title:"Lesson 7 — Modal verbs and talking about the future",
+   body:"<p>Modal verbs — <i>kan</i> (can), <i>skal</i> (must / will), <i>vil</i> (want / will), <i>må</i> (may / must), <i>bør</i> (should) — are followed by the infinitive <b>without</b> <i>at</i>.</p><table class='ex'><tr><th>Danish</th><th>English</th></tr><tr><td>Jeg <b>kan tale</b> lidt dansk.</td><td>I can speak a little Danish.</td></tr><tr><td>Vi <b>skal købe</b> ind i morgen.</td><td>We have to shop tomorrow.</td></tr><tr><td>Han <b>vil gerne lære</b> at svømme.</td><td>He would like to learn to swim.</td></tr></table><p>Danish has no single future tense: use present tense with a time word (<i>Jeg rejser i morgen</i>), <i>skal</i>, or <i>kommer til at</i> + infinitive.</p>",
+   quiz:[{q:"Which sentence is correct?",opts:["Jeg kan at svømme.","Jeg kan svømme.","Jeg kan svømmer."],a:1,why:"After a modal verb, use the bare infinitive without 'at': kan svømme."},
+         {q:"'Du ___ ryge herinde.' (You must not smoke in here — prohibition)",opts:["må ikke","kan gerne","vil ikke"],a:0,why:"'Må ikke' expresses prohibition. Note: 'må gerne' means 'may gladly' — permission, the opposite!"},
+         {q:"Best way to say 'It will rain tomorrow':",opts:["Det kommer til at regne i morgen.","Det regner til at i morgen.","Det vil at regne i morgen."],a:0,why:"'Kommer til at' + infinitive is a natural Danish future form."}]},
+ { title:"Lesson 8 — Pronouns: personal, possessive and reflexive",
+   body:"<p>Personal pronouns have a subject form and an object form: <i>jeg/mig, du/dig, han/ham, hun/hende, vi/os, I/jer, de/dem</i>. Possessives agree with the noun for the third person: <i>hans</i> (his), <i>hendes</i> (her), and <i>sin</i> when the owner is the subject of the same clause.</p><table class='ex'><tr><th>Danish</th><th>English</th></tr><tr><td>Peter vasker <b>sin</b> bil.</td><td>Peter washes his (own) car.</td></tr><tr><td>Peter vasker <b>hans</b> bil.</td><td>Peter washes his (someone else's) car.</td></tr><tr><td>Hun tager <b>sig</b> af børnene.</td><td>She looks after the children. (reflexive sig)</td></tr></table><div class='rule'><b>sin / hans test:</b> if the owner = the subject of the sentence, use <i>sin/sit/sine</i>; otherwise use <i>hans/hendes</i>.</div>",
+   quiz:[{q:"'Maria henter ___ taske.' (Maria fetches her own bag)",opts:["hendes","sin","sig"],a:1,why:"The owner (Maria) is the subject, so use the reflexive possessive 'sin'."},
+         {q:"Choose the correct object pronoun: 'Kan du hjælpe ___?' (me)",opts:["jeg","mig","min"],a:1,why:"After a verb, use the object form: hjælpe mig."},
+         {q:"'De glæder ___ til ferien.' (They are looking forward to the holiday)",opts:["dem","sig","sine"],a:1,why:"'Glæde sig' is a reflexive verb; the reflexive pronoun for de is 'sig'."}]},
+ { title:"Lesson 9 — Prepositions in everyday Danish",
+   body:"<p>Prepositions must be learned in chunks, because the Danish choice often differs from English. The most useful: <i>i</i> (in — months, years, cities in Denmark), <i>på</i> (on/at — islands, streets, workplaces), <i>til</i> (to), <i>fra</i> (from), <i>om</i> (about / in the future), <i>for</i> (ago / for).</p><table class='ex'><tr><th>Danish</th><th>English</th></tr><tr><td>Hun bor <b>i</b> Odense / <b>på</b> Fyn.</td><td>She lives in Odense / on Funen.</td></tr><tr><td>Jeg arbejder <b>på</b> et kontor.</td><td>I work in an office.</td></tr><tr><td>Vi mødtes <b>for</b> to år siden.</td><td>We met two years ago.</td></tr><tr><td>Toget går <b>om</b> ti minutter.</td><td>The train leaves in ten minutes.</td></tr></table>",
+   quiz:[{q:"'Han bor ___ Sjælland.' (on Zealand)",opts:["i","på","til"],a:1,why:"Islands take 'på': på Sjælland, på Fyn — but 'i' for the town itself."},
+         {q:"'Jeg har boet her ___ 2019.' (since 2019)",opts:["for","siden","om"],a:1,why:"'Siden' + a point in time means 'since'. ('For … siden' together means 'ago'.)"},
+         {q:"'Hun er interesseret ___ musik.'",opts:["på","i","til"],a:1,why:"The fixed phrase is 'interesseret i' — interested in."}]},
+ { title:"Lesson 10 — Sentence adverbs: ikke, også, allerede, kun",
+   body:"<p>Sentence adverbs change the meaning of the whole sentence. In main clauses they stand <b>after</b> the verb; in subordinate clauses they stand <b>before</b> the verb (Lesson 2).</p><table class='ex'><tr><th>Adverb</th><th>Example</th></tr><tr><td>ikke (not)</td><td>Jeg forstår <b>ikke</b> spørgsmålet.</td></tr><tr><td>også (also)</td><td>Hun taler <b>også</b> tysk.</td></tr><tr><td>allerede (already)</td><td>Vi har <b>allerede</b> spist.</td></tr><tr><td>stadig (still)</td><td>Han arbejder <b>stadig</b> her.</td></tr><tr><td>kun (only)</td><td>Der er <b>kun</b> to pladser tilbage.</td></tr><tr><td>næsten (almost)</td><td>Jeg er <b>næsten</b> færdig.</td></tr></table>",
+   quiz:[{q:"Complete the main clause: 'Jeg spiser ___ kød.' (I don't eat meat)",opts:["ikke","ikke spiser","spiser ikke jeg"],a:0,why:"In a main clause the sentence adverb stands right after the verb: Jeg spiser ikke kød. It never stands before the verb in a main clause."},
+         {q:"Which is the correct subordinate clause?",opts:["…fordi hun kommer ikke i dag.","…fordi hun ikke kommer i dag.","…fordi ikke hun kommer i dag."],a:1,why:"SAV order again: subject – adverb (ikke) – verb: 'fordi hun ikke kommer i dag'."},
+         {q:"'Vi har ___ betalt regningen.' (already)",opts:["allerede","stadig ikke","kun ikke"],a:0,why:"'Allerede' (already) fits: Vi har allerede betalt — we have already paid."}]},
+ { title:"Lesson 11 — The passive: s-passive and blive-passive",
+   body:"<p>Danish has two passive forms. The <b>s-passive</b> adds <i>-s</i> to the verb and is common in instructions, news and formal texts. The <b>blive-passive</b> uses <i>bliver</i> + past participle and focuses on a single event.</p><table class='ex'><tr><th>Active</th><th>Passive</th></tr><tr><td>Man åbner døren kl. 9.</td><td>Døren <b>åbnes</b> kl. 9. (s-passive)</td></tr><tr><td>Politiet anholdt manden.</td><td>Manden <b>blev anholdt</b>. (blive-passive)</td></tr><tr><td>Her sælger man billetter.</td><td>Her <b>sælges</b> billetter.</td></tr></table><p>PD3 texts use the passive a lot — being able to recognise it is a reading skill, not just grammar.</p>",
+   quiz:[{q:"The s-passive of 'lukker' (closes) is:",opts:["lukkes","lukket","bliver lukke"],a:0,why:"Add -s to the present form: lukker → lukkes."},
+         {q:"Choose the natural passive for a single past event: 'Cyklen ___ i går.' (was stolen)",opts:["stjæles","blev stjålet","stjæler"],a:1,why:"A one-off past event takes the blive-passive in the past: blev stjålet."},
+         {q:"'Der ___ mange turister her om sommeren.' (Many tourists are seen… use s-passive of se)",opts:["ser","ses","set"],a:1,why:"'Der ses…' — the s-passive 'ses' is the standard form in this kind of general statement."}]},
+ { title:"Lesson 12 — Connectors and cohesion (PD3 writing)",
+   body:"<p>Good PD3 writing links ideas clearly. Use a varied set of connectors and refer back with pronouns instead of repeating nouns.</p><table class='ex'><tr><th>Function</th><th>Connectors</th></tr><tr><td>Adding</td><td>desuden (moreover), derudover, også</td></tr><tr><td>Contrast</td><td>men, dog, alligevel, på den anden side</td></tr><tr><td>Cause / result</td><td>fordi, derfor, så, på grund af</td></tr><tr><td>Order</td><td>først, derefter, samtidig, til sidst</td></tr><tr><td>Opinion</td><td>efter min mening, jeg mener, at…, det er vigtigt, at…</td></tr></table><div class='rule'><b>Exam tip:</b> start some sentences with a connector or a time phrase — it shows range and triggers correct inversion (Lesson 1) at the same time.</div>",
+   quiz:[{q:"Best connector for contrast: 'Det er dyrt at bo i byen. ___, er der mange fordele.'",opts:["Derfor","Til gengæld","Desuden"],a:1,why:"'Til gengæld' (on the other hand) sets up a contrast. 'Derfor' shows result; 'desuden' adds a similar point."},
+         {q:"Which sentence shows result (consequence)?",opts:["Han var syg, så han blev hjemme.","Han blev hjemme, fordi han var syg.","Selvom han var syg, gik han på arbejde."],a:0,why:"'Så' introduces the result: he was ill, so he stayed home. The fordi-sentence gives the cause instead."},
+         {q:"Choose the best opening for an opinion paragraph:",opts:["Efter min mening er det en god idé, fordi…","Min mening efter er god idé fordi…","Jeg mening er, at det godt."],a:0,why:"'Efter min mening' is the correct fixed phrase, followed by inversion (er det) because the phrase is the first element."}]}
+];
+var lessonsEl = document.getElementById("lessons");
+LESSONS.forEach(function(L, i){
+  var d = document.createElement("details"); d.className = "lesson"; if (i===0) d.open = true;
+  d.innerHTML = "<summary><span>"+L.title+"</span><span aria-hidden='true'>▾</span></summary><div class='lesson-body'>"+L.body+"<div class='quiz'><h4>Quiz — check yourself</h4></div></div>";
+  buildQuiz(d.querySelector(".quiz"), L.quiz, "L"+i);
+  lessonsEl.appendChild(d);
+});
+
+/* ---------- READING ---------- */
+var READINGS = [
+ { tag:"Text 1 · PD2", title:"Et nyt kapitel i Viborg",
+   text:"<p>Da Amira flyttede til Viborg for tre år siden, kendte hun næsten ingen i byen. Hun havde fået arbejde på et plejehjem, og kollegerne var søde, men efter arbejde følte hun sig ofte alene. Sproget var også en udfordring. Hun forstod meget, når folk talte langsomt, men i pauserne gik samtalerne hurtigt, og hun blev stille.</p><p>En dag så hun et opslag på biblioteket om en sprogcafé hver torsdag. Her mødtes nye og gamle viborgensere over en kop kaffe for at tale dansk sammen. Første gang var hun nervøs, men en ældre dame, Inger, satte sig ved siden af hende og spurgte til hendes familie. Siden den dag har Amira ikke misset en eneste torsdag.</p><p>I dag er det Amira, der hjælper nye deltagere. Hun siger, at sprogcaféen har givet hende to ting: bedre dansk og gode venner. „Man lærer et sprog ved at bruge det — også når man laver fejl,‟ siger hun og smiler.</p>",
+   quiz:[{q:"Why did Amira often feel alone at the beginning?",opts:["Her colleagues were unfriendly.","After work she knew almost nobody in town, and fast break-time Danish was hard for her.","She did not like her job at the care home."],a:1,why:"The text says she knew almost no one, colleagues were kind, but after work she felt alone, and quick conversations in breaks were a challenge."},
+         {q:"What happens at the sprogcafé?",opts:["People take a written Danish test.","New and long-time residents meet over coffee to speak Danish together.","Inger teaches grammar lessons."],a:1,why:"Paragraph 2: residents meet over coffee 'for at tale dansk sammen' — to speak Danish together."},
+         {q:"What does Amira do at the café today?",opts:["She works there as a teacher.","She now helps new participants herself.","She only comes when Inger is there."],a:1,why:"Paragraph 3: 'I dag er det Amira, der hjælper nye deltagere' — today she is the one who helps newcomers."}]},
+ { tag:"Text 2 · PD2/PD3", title:"Cyklen er danskernes foretrukne transportmiddel",
+   text:"<p>I Danmark er cyklen ikke kun et transportmiddel — den er en del af hverdagen. I de store byer vælger mange cyklen frem for bilen, fordi det ofte er både hurtigere og billigere. Kommunerne har i årevis investeret i brede cykelstier og sikre kryds, og det har gjort det trygt at cykle, også for børn.</p><p>Alligevel er der udfordringer. Elcykler er blevet populære, men de kører hurtigere end almindelige cykler, og det skaber nye problemer på cykelstierne. Nogle byer overvejer derfor at lave særlige baner til hurtige cyklister. Andre mener, at løsningen er lavere fartgrænser og mere hensyn i trafikken.</p><p>Uanset diskussionen er én ting sikker: Cyklen forsvinder ikke fra det danske gadebillede. For de fleste danskere er den stadig den nemmeste måde at komme på arbejde, i skole eller ned at handle.</p>",
+   quiz:[{q:"Why do many people in big cities choose the bike over the car?",opts:["Because cars are forbidden in city centres.","Because it is often both faster and cheaper.","Because petrol is free for cyclists."],a:1,why:"Paragraph 1: 'fordi det ofte er både hurtigere og billigere'."},
+         {q:"What new problem do e-bikes create?",opts:["They are too expensive for young people.","They are faster than ordinary bikes, which causes problems on the cycle paths.","They need special parking houses."],a:1,why:"Paragraph 2: e-bikes ride faster than normal bikes, 'og det skaber nye problemer på cykelstierne'."},
+         {q:"What is the text's conclusion about the bicycle in Denmark?",opts:["It will disappear within ten years.","It will remain the easiest way for most Danes to get around.","It should only be used outside the cities."],a:1,why:"The last paragraph: the bike 'forsvinder ikke' and is still 'den nemmeste måde' for most Danes."}]},
+ { tag:"Text 3 · PD3", title:"Frivilligt arbejde styrker fællesskabet",
+   text:"<p>Omkring fire ud af ti voksne danskere laver frivilligt arbejde i deres fritid. De træner børn i fodboldklubben, besøger ældre på plejehjemmet eller hjælper til ved lokale festivaler. For den enkelte handler det ofte om at gøre en forskel, men forskere peger på, at det frivillige arbejde også har betydning for hele samfundet.</p><p>Når mennesker mødes på tværs af alder og baggrund, opstår der tillid, forklarer en sociolog. Man lærer naboer at kende, som man ellers aldrig ville have talt med, og det gør lokalområdet mere trygt. Samtidig får de frivillige selv nye kompetencer, som de kan bruge på arbejdsmarkedet.</p><p>Der er dog også en bagside. Flere foreninger fortæller, at det er blevet sværere at finde frivillige til de faste, forpligtende opgaver. Mange vil gerne hjælpe, men helst i kortere perioder og med fleksible tider. Foreningerne må derfor tænke nyt, hvis de vil fastholde de frivillige i fremtiden.</p>",
+   quiz:[{q:"How many adult Danes do voluntary work, according to the text?",opts:["About two out of ten.","About four out of ten.","About seven out of ten."],a:1,why:"Paragraph 1: 'Omkring fire ud af ti voksne danskere…'"},
+         {q:"According to the sociologist, what happens when people meet across age and background?",opts:["Trust develops, and the local area becomes safer.","Clubs earn more money.","Young people move away."],a:0,why:"Paragraph 2: 'opstår der tillid' and knowing neighbours makes the local area 'mere trygt'."},
+         {q:"What problem do associations describe?",opts:["There is not enough funding for festivals.","It has become harder to find volunteers for regular, binding tasks.","Volunteers demand payment."],a:1,why:"Paragraph 3: 'sværere at finde frivillige til de faste, forpligtende opgaver'."}]}
+];
+var readEl = document.getElementById("readings");
+READINGS.forEach(function(R, i){
+  var card = document.createElement("div"); card.className = "card"; card.style.marginBottom = "1rem";
+  card.innerHTML = "<span class='tag'>"+R.tag+"</span><h3>"+R.title+"</h3><div class='reading-text'>"+R.text+"</div><div class='quiz'><h4>Comprehension questions</h4></div>";
+  buildQuiz(card.querySelector(".quiz"), R.quiz, "R"+i);
+  readEl.appendChild(card);
+});
+
+/* ---------- WRITING SELF-CHECK ---------- */
+var wordBox = document.getElementById("writeBox"), wcEl = document.getElementById("wordCount");
+wordBox.addEventListener("input", function(){
+  var words = wordBox.value.trim() ? wordBox.value.trim().split(/\s+/).length : 0;
+  wcEl.textContent = words + (words===1 ? " word" : " words");
+});
+var GRADE_FB = {
+ "-3":{cls:"low", txt:"<b>−3 — Not yet a pass.</b> At this level the text is very hard to understand: word order and verb forms break down, and parts of the task are missing. Next step: rewrite using only short, safe main clauses (subject – verb – object), complete every part of the task, and study Lessons 1 and 6 again."},
+ "00":{cls:"low", txt:"<b>00 — Just below pass.</b> The message comes through, but errors are frequent enough to strain the reader. Next step: slow down. Write shorter sentences, check every verb ending, and make sure each sentence has a clear beginning and end. Aim to lift just two things — word order and verb forms — to reach 02."},
+ "02":{cls:"mid", txt:"<b>02 — Pass, but fragile.</b> Your text answers the task and can be understood, yet errors are regular. Next step: add connectors (Lesson 12), vary your sentence openings, and proofread once only for en/et and adjective endings. That is usually enough to move towards 4."},
+ "4":{cls:"mid", txt:"<b>4 — A solid pass.</b> Structure is clear and errors rarely block understanding. Next step: work on range — more subordinate clauses (Lesson 2), some passive forms (Lesson 11), and a wider vocabulary. Check your self-check list: any unticked box is your fastest route to 7."},
+ "7":{cls:"good", txt:"<b>7 — Good.</b> Your Danish is clear, varied and mostly correct, with a sensible structure. Next step: polish. Look for the small things examiners notice at the top: precise prepositions (Lesson 9), natural chunks instead of word-for-word translation, and a strong opening and closing line."},
+ "10":{cls:"good", txt:"<b>10 — Very good.</b> Fluent, well-organised writing with only minor slips. Next step: nuance — soften claims with adverbs like <i>nok, vel, sandsynligvis</i>, and make your argumentation tighter: one idea per paragraph, each with an example."},
+ "12":{cls:"good", txt:"<b>12 — Excellent.</b> This is near faultless, idiomatic Danish with a clear personal voice. Keep doing exactly this in the exam: plan for 3 minutes, write steadily, and save the last minutes for a calm final read-through."}
+};
+document.getElementById("gradeGrid").addEventListener("click", function(ev){
+  var b = ev.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#gradeGrid button").forEach(function(x){ x.classList.remove("sel"); });
+  b.classList.add("sel");
+  var checked = document.querySelectorAll("#selfCheck input:checked").length;
+  var fb = GRADE_FB[b.dataset.grade]; var box = document.getElementById("gradeFeedback");
+  box.className = "feedback show " + fb.cls;
+  box.innerHTML = fb.txt + "<p style='margin:.6rem 0 0'>You ticked <b>"+checked+" of 8</b> self-check points. " + (checked>=7 ? "That matches a well-prepared text — trust your estimate." : checked>=4 ? "Each unticked point is a concrete fix before the exam." : "Work through the unticked points first — they matter more than the grade itself right now.") + "</p>";
+});
+
+/* ---------- SPEAKING ---------- */
+var SPEAKING = [
+ {t:"Topic 1 — Family and everyday life", q:"Talk about your family, your daily routines, and what a normal weekend looks like for you.", phrases:[["I hverdagen står jeg op klokken halv syv.","On weekdays I get up at half past six."],["I weekenden kan jeg godt lide at være sammen med min familie.","At the weekend I like spending time with my family."],["Bagefter laver vi mad sammen og går en tur.","Afterwards we cook together and go for a walk."]]},
+ {t:"Topic 2 — Work and job wishes", q:"Talk about a job you have had or would like to have. What makes a workplace good, in your opinion?", phrases:[["Jeg har erfaring med at arbejde på et lager.","I have experience working in a warehouse."],["For mig er det vigtigt at have gode kolleger.","For me it is important to have good colleagues."],["På længere sigt vil jeg gerne tage en uddannelse.","In the long run I would like to get an education."]]},
+ {t:"Topic 3 — Education and learning Danish", q:"Talk about your experience of learning Danish. What is difficult, and what helps you learn?", phrases:[["Det sværeste ved dansk er udtalen.","The hardest thing about Danish is the pronunciation."],["Jeg øver mig ved at tale med mine naboer.","I practise by talking to my neighbours."],["Jo mere man øver sig, jo bedre bliver man.","The more you practise, the better you get."]]},
+ {t:"Topic 4 — Health and lifestyle", q:"Talk about how you stay healthy. What do you think about smoking, exercise and food?", phrases:[["Jeg prøver at motionere tre gange om ugen.","I try to exercise three times a week."],["Efter min mening burde man spise mere grønt.","In my opinion people should eat more vegetables."],["Det er bedre at forebygge end at helbrede.","It is better to prevent than to cure."]]},
+ {t:"Topic 5 — Denmark and your home country", q:"Compare Denmark with your home country: weather, people, food and everyday life. What surprised you most?", phrases:[["Den største forskel er vejret.","The biggest difference is the weather."],["Til gengæld er danskerne meget hjælpsomme, når man først kender dem.","On the other hand, Danes are very helpful once you get to know them."],["Noget, der overraskede mig, var, at man cykler overalt.","Something that surprised me was that people cycle everywhere."]]},
+ {t:"Topic 6 — Future plans and dreams", q:"Talk about your plans for the next five years: work, family, studies or travel.", phrases:[["Inden for de næste fem år håber jeg at få et fast job.","Within the next five years I hope to get a permanent job."],["Først og fremmest skal jeg bestå min danskprøve.","First and foremost I have to pass my Danish exam."],["Hvis alt går vel, vil jeg gerne købe en lejlighed.","If all goes well, I would like to buy a flat."]]}
+];
+var spGrid = document.getElementById("speakingGrid");
+SPEAKING.forEach(function(S){
+  var c = document.createElement("div"); c.className = "card";
+  var ph = S.phrases.map(function(p){ return "<div class='phrase'><div class='da'>"+p[0]+"</div><div class='en'>"+p[1]+"</div></div>"; }).join("");
+  c.innerHTML = "<h3>"+S.t+"</h3><p>"+S.q+"</p><p class='small' style='font-weight:700;margin-bottom:.2rem'>Model phrases to borrow:</p>"+ph;
+  spGrid.appendChild(c);
+});
+
+/* ---------- MOCK EXAM ---------- */
+var mockEl = document.getElementById("mockBody");
+var MOCK_READING = { tag:"Part 1 · Reading (about 10 minutes)", title:"Et brev fra kommunen",
+  text:"<p><i>„Kære beboer. Fra den 1. september ændrer biblioteket i midtbyen sine åbningstider. Fremover holder vi åbent mandag til fredag kl. 10–18 og lørdag kl. 10–14. Søndag er der lukket. Samtidig udvider vi vores tilbud: Hver onsdag eftermiddag er der lektiecafé for børn og unge, og den første tirsdag i måneden holder vi IT-hjælp for ældre, hvor man kan få hjælp til MitID og e-mail. Alle arrangementer er gratis, men til IT-hjælpen skal man bestille tid på forhånd.‟</i></p>",
+  quiz:[{q:"From 1 September, when is the library open on Saturdays?",opts:["10–18","10–14","It is closed on Saturdays."],a:1,why:"The letter says: lørdag kl. 10–14."},
+        {q:"What happens every Wednesday afternoon?",opts:["IT help for the elderly.","Homework café for children and young people.","The library is closed."],a:1,why:"'Hver onsdag eftermiddag er der lektiecafé for børn og unge.'"},
+        {q:"What must you remember about the IT help?",opts:["It costs 50 kroner.","You must book a time in advance.","It takes place every Tuesday."],a:1,why:"'man skal bestille tid på forhånd' — and it is only the FIRST Tuesday of the month, and free."}]};
+var MOCK_GRAMMAR = [
+ {q:"Choose the correct sentence:",opts:["I weekenden vi besøger mine forældre.","I weekenden besøger vi mine forældre.","Besøger i weekenden vi mine forældre."],a:1,why:"First element 'i weekenden' → verb second, subject third (inversion)."},
+ {q:"'…fordi han ___ syg.' (was)",opts:["var","er var","har var"],a:0,why:"Simple past of at være is 'var'."},
+ {q:"Which is the correct subordinate clause?",opts:["…at hun ikke kan komme.","…at hun kan ikke komme.","…at ikke hun kan komme."],a:0,why:"SAV: subject (hun) – adverb (ikke) – verb (kan)."},
+ {q:"'et ___ barn' (little)",opts:["lille","lillet","lilla"],a:0,why:"'Lille' has the same form for en and et in the singular: et lille barn (plural: små)."},
+ {q:"The definite plural of 'en stol' is:",opts:["stolene","stolerne","stols"],a:0,why:"En stol – stole – stolene."},
+ {q:"'Hun ___ gerne blive lærer.' (would like to)",opts:["vil","skal til","må til"],a:0,why:"'Vil gerne' + infinitive expresses a wish."},
+ {q:"Choose the passive: 'Man bygger et nyt hospital.'",opts:["Et nyt hospital bygges.","Et nyt hospital bygger.","Et nyt hospital er bygge."],a:0,why:"S-passive: bygger → bygges."},
+ {q:"'Vi ses ___ fredag!' (on Friday)",opts:["på","i","om"],a:2,why:"For a single future weekday Danish uses 'på fredag' in many regions, but the standard exam answer for a recurring or next single day in this fixed phrase is 'på fredag' — here the intended fixed expression taught in Lesson 9 is 'om' for future time ('om ti minutter'); for days, both på/om occur. The phrase 'Vi ses på fredag' is the most common — this item accepts the everyday form."}];
+/* fix last item answer to på (index 0) for consistency */
+MOCK_GRAMMAR[7].a = 0;
+MOCK_GRAMMAR[7].why = "The fixed everyday phrase is 'Vi ses på fredag'. ('Om' is used for amounts of time: om ti minutter — in ten minutes.)";
+var mCard = document.createElement("div"); mCard.className = "card"; mCard.style.marginBottom = "1rem";
+mCard.innerHTML = "<span class='tag'>"+MOCK_READING.tag+"</span><h3>"+MOCK_READING.title+"</h3><div class='reading-text'>"+MOCK_READING.text+"</div><div class='quiz'></div>";
+mockEl.appendChild(mCard);
+var mQuizHolder = document.createElement("div");
+(function(){ var holder = mCard.querySelector(".quiz"); MOCK_READING.quiz.forEach(function(q, qi){
+  var qd = document.createElement("div"); qd.className = "q";
+  var html = "<p>"+(qi+1)+". "+q.q+"</p><div class='opts'>";
+  q.opts.forEach(function(opt, oi){ html += '<label><input type="radio" name="mqR'+qi+'" value="'+oi+'"><span>'+opt+'</span></label>'; });
+  html += "</div><div class='explain' id='mqRex"+qi+"'></div>"; qd.innerHTML = html; holder.appendChild(qd);
+}); })();
+var gCard = document.createElement("div"); gCard.className = "card"; gCard.style.marginBottom = "1rem";
+gCard.innerHTML = "<span class='tag'>Part 2 · Grammar and vocabulary (about 15 minutes)</span><h3>Choose the correct answer</h3><div class='quiz'></div>";
+(function(){ var holder = gCard.querySelector(".quiz"); MOCK_GRAMMAR.forEach(function(q, qi){
+  var qd = document.createElement("div"); qd.className = "q";
+  var html = "<p>"+(qi+1)+". "+q.q+"</p><div class='opts'>";
+  q.opts.forEach(function(opt, oi){ html += '<label><input type="radio" name="mqG'+qi+'" value="'+oi+'"><span>'+opt+'</span></label>'; });
+  html += "</div><div class='explain' id='mqGex"+qi+"'></div>"; qd.innerHTML = html; holder.appendChild(qd);
+}); })();
+mockEl.appendChild(gCard);
+var wCard = document.createElement("div"); wCard.className = "card"; wCard.style.marginBottom = "1rem";
+wCard.innerHTML = "<span class='tag'>Part 3 · Writing (about 15 minutes)</span><h3>Write an email</h3><p>Your Danish course is moving to a new address next month. Write an email to a classmate (60–90 words): tell them about the new address, when the first lesson there will be, and suggest that you travel there together the first time.</p><textarea id='mockWrite' placeholder='Kære …'></textarea><div class='wc'><span id='mockWc'>0 words</span> · Self-assess with the writing self-check above: a pass needs the task fully answered, clear structure and mostly correct word order.</div>";
+mockEl.appendChild(wCard);
+document.getElementById("mockWrite").addEventListener("input", function(ev){
+  var w = ev.target.value.trim() ? ev.target.value.trim().split(/\s+/).length : 0;
+  document.getElementById("mockWc").textContent = w + (w===1?" word":" words");
+});
+var sCard = document.createElement("div"); sCard.className = "card";
+sCard.innerHTML = "<span class='tag'>Part 4 · Speaking (about 5 minutes)</span><h3>Speak out loud</h3><p>Talk for 2 minutes about this topic: <b>„En god nabo‟</b> — what makes someone a good neighbour, and what is your experience with neighbours in Denmark? Borrow phrases from Speaking Topic 5 if you get stuck. Self-assess: could a listener follow your main points without effort?</p>";
+mockEl.appendChild(sCard);
+document.getElementById("mockSubmit").addEventListener("click", function(){
+  var total = 0, correct = 0;
+  function mark(questions, prefix){
+    questions.forEach(function(q, qi){
+      total++;
+      var picked = document.querySelector('input[name="'+prefix+qi+'"]:checked');
+      document.querySelectorAll('input[name="'+prefix+qi+'"]').forEach(function(inp){
+        var lab = inp.closest("label"); lab.classList.remove("correct","wrong");
+        if (parseInt(inp.value,10)===q.a) lab.classList.add("correct"); else if (inp.checked) lab.classList.add("wrong");
+      });
+      var ex = document.getElementById(prefix+"ex"+qi);
+      ex.textContent = (picked && parseInt(picked.value,10)===q.a ? "Correct. " : "Not quite. ") + q.why; ex.classList.add("show");
+      if (picked && parseInt(picked.value,10)===q.a) correct++;
+    });
+  }
+  mark(MOCK_READING.quiz, "mqR"); mark(MOCK_GRAMMAR, "mqG");
+  var pct = Math.round(correct/total*100);
+  var verdict = pct>=80 ? "Excellent — exam-ready level on the scored parts." : pct>=60 ? "A pass-level performance. Review the explanations for the ones you missed." : pct>=40 ? "Close to the line — revisit the linked lessons, then retake the mock in a few days." : "Keep going: work through Lessons 1, 2 and 6 again, then retake the mock.";
+  document.getElementById("mockScore").textContent = "Scored sections: "+correct+" / "+total+" ("+pct+"%). "+verdict;
+});
+
+/* ---------- TIMER ---------- */
+var totalSecs = 45*60, left = totalSecs, timerId = null;
+var clockEl = document.getElementById("clock"), timerMsg = document.getElementById("timerMsg");
+function renderClock(){
+  var m = Math.floor(left/60), s = left%60;
+  clockEl.textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  clockEl.classList.toggle("over", left===0);
+}
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+document.getElementById("timerStart").addEventListener("click", function(){
+  if (timerId) return; if (left===0) left = totalSecs;
+  timerMsg.textContent = "The exam is running. Work steadily — reading first, then grammar, writing and speaking.";
+  timerId = setInterval(function(){ left--; renderClock(); if (left<=0){ left = 0; renderClock(); stopTimer(); timerMsg.textContent = "Time is up! Put your pen down and check your score below."; } }, 1000);
+});
+document.getElementById("timerPause").addEventListener("click", function(){ stopTimer(); timerMsg.textContent = "Paused. In the real exam there is no pause — use this only for practice."; });
+document.getElementById("timerReset").addEventListener("click", function(){ stopTimer(); left = totalSecs; renderClock(); timerMsg.textContent = "Press Start when you are ready. The clock counts down from 45 minutes."; });
+renderClock();
+
+/* ---------- FAQ ---------- */
+var FAQ = [
+ ["What is the difference between PD2 and PD3?","PD2 (Prøve i Dansk 2) tests everyday Danish for work and daily life: shorter texts, practical writing and conversation on familiar topics. PD3 (Prøve i Dansk 3) is a level higher: longer and more abstract texts, argumentative writing, and speaking with more nuance. PD3 is typically required for permanent residence and for many educations; always check the current official requirements for your situation."],
+ ["What grade do I need to pass?","Both exams use the Danish 7-point scale: −3, 00, 02, 4, 7, 10, 12. 02 is the lowest passing grade in each part of the exam. In practice, aiming for 4 or 7 gives you a safety margin."],
+ ["How long should I study before the exam?","It depends on your starting level, but a focused plan of about 12 weeks — 30 to 45 minutes a day — is a realistic preparation for most learners who already speak some Danish. The 12-week plan on this page is built for exactly that rhythm."],
+ ["Is Dansk Prep — PD2/PD3 free?","Yes. Everything on this page — the plan, the 12 grammar lessons, quizzes, reading texts, writing self-check, speaking phrases and the mock exam — is free to use, and the page works offline once it has loaded."],
+ ["Is the material on this page copied from somewhere?","No. Every lesson, example sentence, reading text, quiz question and model phrase on Dansk Prep — PD2/PD3 was written specifically for this site, in our own words, so you can use and share it freely."],
+ ["How is my progress saved?","Your ticked tasks in the 12-week plan are saved in your own browser (local storage) on the device you are using. Nothing is sent to a server. If you switch device or clear your browser data, the ticks start over — quiz scores are shown on screen each time you check your answers."],
+ ["Can I host this page myself?","Yes — Dansk Prep — PD2/PD3 is one single index.html file. Put it in a GitHub repository and enable GitHub Pages (Settings → Pages), or drop it into Vercel. There is a download button in the footer of this page."]];
+var faqEl = document.getElementById("faqList");
+FAQ.forEach(function(f){
+  var d = document.createElement("details"); d.className = "faq";
+  d.innerHTML = "<summary><span>"+f[0]+"</span><span aria-hidden='true'>▾</span></summary><div class='faq-body'><p style='margin:0'>"+f[1]+"</p></div>";
+  faqEl.appendChild(d);
+});
+
+/* ---------- DOWNLOAD ---------- */
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], { type: "text/html" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+});
+</script>
+</body>
+</html>
